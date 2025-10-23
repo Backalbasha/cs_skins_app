@@ -1,0 +1,282 @@
+/* General Body & Layout */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f4f7f9;
+  color: #333;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1;
+  padding: 1.5rem;
+}
+
+/* Header Styling */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #1a1a1a;
+}
+
+.header-nav span {
+  margin-right: 1rem;
+  font-size: 0.9rem;
+}
+
+/* Button Styling */
+button {
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+.btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+.btn-danger {
+   background-color: #dc3545;
+   color: white;
+}
+.btn-danger:hover {
+  background-color: #c82333;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: #212529;
+}
+.btn-warning:hover {
+  background-color: #e0a800;
+}
+
+.btn-success {
+  background-color: #28a745;
+  color: white;
+  cursor: not-allowed;
+}
+
+
+/* Main Content Grid */
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr;
+  gap: 1.5rem;
+}
+
+/* Card/List Styling */
+.list-container, .details-container, .form-container, .wishlist-container {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.list-container h2, .details-container h3, .form-container h3, .wishlist-container h3 {
+  margin-top: 0;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.list-ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.list-item:hover {
+  background-color: #f8f9fa;
+  border-color: #007bff;
+}
+
+.list-item.selected {
+  background-color: #e9f4ff;
+  border-color: #007bff;
+  font-weight: 500;
+}
+
+.list-item-buttons button {
+  margin-left: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+/* Form Styling */
+.form-container {
+  margin-top: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box; /* Important for padding */
+}
+
+/* Skin Details */
+.skin-details p {
+  margin: 0.5rem 0;
+}
+.skin-details strong {
+  color: #555;
+}
+
+/* Login/Register Page */
+.auth-page {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.auth-page h2 {
+  text-align: center;
+  margin-top: 0;
+}
+.auth-page button {
+  width: 100%;
+}
+.auth-page p {
+  text-align: center;
+  margin-top: 1rem;
+  cursor: pointer;
+  color: #007bff;
+}
+.auth-page p:hover {
+  text-decoration: underline;
+}
+
+/* Modal Styling */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-header h3 {
+  margin: 0;
+}
+
+.modal-footer {
+  text-align: right;
+  margin-top: 1.5rem;
+}
+
+.modal-footer button {
+  margin-left: 0.5rem;
+}
+
+/* Rarity Colors */
+.rarity {
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  color: white;
+  font-size: 0.8em;
+  margin-left: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.rarity-consumer-grade { background-color: #b4c7dd; } /* Consumer - Grey */
+.rarity-industrial-grade { background-color: #5e98d9; } /* Industrial - Light Blue */
+.rarity-mil-spec { background-color: #4b69ff; } /* Mil-Spec - Blue */
+.rarity-restricted { background-color: #8847ff; } /* Restricted - Purple */
+.rarity-classified { background-color: #d32ce6; } /* Classified - Pink */
+.rarity-covert { background-color: #eb4b4b; } /* Covert - Red */
+.rarity-contraband { background-color: #e4ae39; } /* Contraband - Orange */
+
+
