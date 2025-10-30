@@ -1,16 +1,7 @@
-# Ignore server-side dependencies
 /server/node_modules
-
-# Ignore client-side dependencies
 /client/node_modules
-
-# Ignore Vite's build output
 /client/dist
-
-# Ignore environment variables
 *.env
 *.env.local
-
-# Ignore OS-specific files
 .DS_Store
 Thumbs.db

@@ -19,7 +19,6 @@ function SkinsList({ skins, onSkinSelect, selectedSkin, onEdit, onDelete, isAdmi
     return wishlist.some(item => item.skinId._id === skinId);
   };
   
-  // Helper to get the CSS class for a given rarity
   const getRarityClass = (rarity) => {
     const baseClass = 'rarity';
     const rarityFormatted = rarity.toLowerCase().replace(' ', '-');

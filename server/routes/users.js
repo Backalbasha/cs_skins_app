@@ -4,10 +4,8 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const router = express.Router();
 
-// --- User Registration ---
 router.post('/register', async (req, res) => {
   try {
-    // CORRECTED SYNTAX: using '=' for destructuring
     const { email, password } = req.body;
 
     const existingUser = await User.findOne({ email });
@@ -15,11 +13,9 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ message: 'User with this email already exists.' });
     }
 
-    // --- LOGIC: The first user to register becomes Admin ---
     const isFirstAccount = (await User.countDocuments({})) === 0;
     const role = isFirstAccount ? 'Admin' : 'Member';
     
-    // The role is assigned here by the server, ignoring any role sent in req.body
     const user = new User({ email, password, role });
     await user.save();
 
@@ -30,7 +26,6 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// --- User Login ---
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;

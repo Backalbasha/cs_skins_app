@@ -1,9 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const Collection = require('../models/Collection');
-const Skin = require('../models/Skin'); // <-- Step 1: Import the Skin model
+const Skin = require('../models/Skin'); 
 
-// GET all collections
 router.get('/', async (req, res) => {
   try {
     const collections = await Collection.find();
@@ -13,7 +12,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// POST a new collection
 router.post('/', async (req, res) => {
   const { name, releaseDate, imageUrl } = req.body;
   const newCollection = new Collection({ name, releaseDate, imageUrl });
@@ -25,7 +23,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-// PUT update a collection
 router.put('/:id', async (req, res) => {
     try {
         const updatedCollection = await Collection.findByIdAndUpdate(req.params.id, req.body, { new: true });
@@ -39,22 +36,17 @@ router.put('/:id', async (req, res) => {
 });
 
 
-// --- DELETE a collection (UPDATED LOGIC) ---
 router.delete('/:id', async (req, res) => {
   try {
     const collectionId = req.params.id;
 
-    // First, make sure the collection exists
     const collection = await Collection.findById(collectionId);
     if (!collection) {
       return res.status(404).json({ message: 'Collection not found' });
     }
 
-    // --- Step 2: CASCADING DELETE ---
-    // Before deleting the collection, delete all skins that belong to it.
     await Skin.deleteMany({ collectionId: collectionId });
 
-    // --- Step 3: Delete the collection itself ---
     await collection.deleteOne();
 
     res.json({ message: 'Collection and all associated skins deleted successfully' });

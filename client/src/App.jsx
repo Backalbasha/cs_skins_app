@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import './App.css'; // Import the CSS file
+import './App.css'; 
 import CollectionList from './components/CollectionList';
 import SkinsList from './components/SkinsList';
 import SkinDetails from './components/SkinDetails';
@@ -17,11 +17,11 @@ function App() {
   const [selectedCollection, setSelectedCollection] = useState(null);
   const [selectedSkin, setSelectedSkin] = useState(null);
   const [editingItem, setEditingItem] = useState(null);
-  const [view, setView] = useState('main'); // 'main', 'login', 'register', 'wishlist'
+  const [view, setView] = useState('main'); 
   const [currentUser, setCurrentUser] = useState(null);
   const [wishlist, setWishlist] = useState([]);
   const [skinSearchTerm, setSkinSearchTerm] = useState('');
-  const [collectionSearchTerm, setCollectionSearchTerm] = useState(''); // <-- NEW: State for collection search
+  const [collectionSearchTerm, setCollectionSearchTerm] = useState(''); 
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -121,10 +121,8 @@ function App() {
       const response = await fetch('http://localhost:5000/api/wishlist', { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify({ skinId }) });
       if (!response.ok) {
         const errorData = await response.json();
-        // We can still alert on an error
         alert(errorData.message || 'Failed to add to wishlist');
       } else {
-        // On success, just fetch the new list. No more alert!
         fetchWishlist();
       }
     } catch (error) { console.error('Favorite error:', error); }
@@ -137,17 +135,14 @@ function App() {
     } catch (error) { console.error('Remove from wishlist error:', error); }
   };
 
-  // Filter collections by search term
   const filteredCollections = collections.filter(collection =>
     collection.name.toLowerCase().includes(collectionSearchTerm.toLowerCase())
   );
 
-  // First, filter by selected collection
   const collectionFilteredSkins = selectedCollection 
     ? skins.filter((skin) => skin.collectionId && skin.collectionId._id === selectedCollection._id) 
     : skins;
 
-  // Then, filter by the search term
   const filteredSkins = collectionFilteredSkins.filter(skin => 
     skin.name.toLowerCase().includes(skinSearchTerm.toLowerCase())
   );
